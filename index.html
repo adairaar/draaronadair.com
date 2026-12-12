@@ -112,6 +112,10 @@
   .chart{width:100%;max-width:380px;justify-self:center}
   @media (max-width:820px){.feature{grid-template-columns:1fr;padding:26px}}
 
+  .countdown{display:flex;gap:18px;justify-content:center}
+  .countdown div{min-width:96px;text-align:center;padding:18px 10px;border:1px solid var(--edge);border-radius:14px;background:rgba(232,195,122,.05)}
+  .countdown b{display:block;font-family:var(--serif);font-size:3rem;line-height:1;color:var(--gold);font-weight:600}
+  .countdown span{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:34px 0}
   .stat{padding:24px 22px;border-left:1px solid var(--edge)}
   .stat b{display:block;font-family:var(--serif);font-size:clamp(2.2rem,4vw,3rem);line-height:1;color:var(--gold);font-weight:600}
@@ -239,51 +243,22 @@
 <section id="research">
   <div class="wrap">
     <div class="head reveal"><span class="node"></span><span class="kicker">I · New research</span><span class="line"></span></div>
-    <h2 class="reveal">Can any star do what Matthew says?</h2>
-    <p class="sub reveal">The Gospel says the Star “went before” the Magi and then “stood over” the place where the child was. A new study turns that description into testable criteria and runs every kind of orbit against them.</p>
+    <h2 class="reveal">A new study of the Star of Bethlehem</h2>
+    <p class="sub reveal">Matthew says the Star “went before” the Magi and then “stood over” the place where the child was. What can physics say about that description?</p>
 
     <article class="feature reveal">
       <div>
-        <span class="tag">npj Heritage Science · December 2026 · Open access</span>
-        <h3>Matthew’s Star of Bethlehem is inconsistent with natural objects: evidence from orbital mechanics and corpus linguistics</h3>
-        <p>No orbit, of any type and at any proposed date from 12 to 1 BCE, both guides travelers down the road to Bethlehem and then stops. Matthew’s words for the Star’s motion are missing, in his sense, from 24 Greek astronomical texts, yet they are the language of ancient guiding-light stories.</p>
-        <div class="links">
-          <a href="https://doi.org/10.1038/s40494-026-03127-w">Read the paper</a>
-          <a href="https://doi.org/10.5281/zenodo.23875021">Code &amp; data</a>
-          <a href="https://github.com/adairaar/sob_astro_test">GitHub</a>
-        </div>
+        <span class="tag">npj Heritage Science · Coming Thursday 17 December 2026</span>
+        <h3>New research on the Star of Bethlehem, from orbital mechanics and ancient Greek astronomy</h3>
+        <p>A new open-access paper publishes on Thursday 17 December at 11:00 a.m. Eastern. The paper, its code, and its data will all be linked here when it goes live.</p>
+        <div class="links"><a href="#contact">Media inquiries</a></div>
       </div>
-      <!-- original sky-chart illustration: the road corridor from Jerusalem to Bethlehem -->
-      <svg class="chart" viewBox="0 0 300 300" role="img" aria-label="Sky chart showing the narrow southern corridor along the road to Bethlehem">
-        <defs>
-          <radialGradient id="wedge" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8c37a" stop-opacity=".55"/><stop offset="1" stop-color="#e8c37a" stop-opacity=".05"/></radialGradient>
-        </defs>
-        <circle cx="150" cy="150" r="130" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.18)"/>
-        <circle cx="150" cy="150" r="87" fill="none" stroke="rgba(255,255,255,.09)"/>
-        <circle cx="150" cy="150" r="43" fill="none" stroke="rgba(255,255,255,.09)"/>
-        <line x1="150" y1="20" x2="150" y2="280" stroke="rgba(255,255,255,.08)"/>
-        <line x1="20" y1="150" x2="280" y2="150" stroke="rgba(255,255,255,.08)"/>
-        <!-- corridor 190-210 deg azimuth (south = down) -->
-        <path d="M150 150 L172.6 278.0 A130 130 0 0 0 215.0 262.6 Z" fill="url(#wedge)" stroke="rgba(232,195,122,.6)" stroke-width="1"/>
-        <!-- the path the star would need -->
-        <path d="M152 150 Q 162 200 182 238" fill="none" stroke="#e8c37a" stroke-width="1.6" stroke-dasharray="3 4"/>
-        <circle cx="152" cy="150" r="2.5" fill="#e8c37a"/>
-        <g transform="translate(182 238)"><path d="M0 -9l2.2 6.8L9 0l-6.8 2.2L0 9l-2.2-6.8L-9 0l6.8-2.2z" fill="#fff"><animate attributeName="opacity" values="1;.4;1" dur="2.4s" repeatCount="indefinite"/></path></g>
-        <!-- a typical orbit's drift: swept westward -->
-        <path d="M120 60 Q 200 70 262 120" fill="none" stroke="rgba(150,170,230,.55)" stroke-width="1.2"/>
-        <path d="M262 120 l-7 -1 l4 -5 z" fill="rgba(150,170,230,.8)"/>
-        <text x="150" y="14" fill="#9aa4bd" font-size="10" text-anchor="middle" font-family="Inter,sans-serif">N</text>
-        <text x="150" y="296" fill="#9aa4bd" font-size="10" text-anchor="middle" font-family="Inter,sans-serif">S · road to Bethlehem</text>
-        <text x="286" y="154" fill="#9aa4bd" font-size="10" text-anchor="middle" font-family="Inter,sans-serif">W</text>
-        <text x="14" y="154" fill="#9aa4bd" font-size="10" text-anchor="middle" font-family="Inter,sans-serif">E</text>
-      </svg>
+      <div class="countdown" id="cd" aria-live="polite">
+        <div><b id="cd-d">–</b><span>days</span></div>
+        <div><b id="cd-h">–</b><span>hours</span></div>
+        <div><b id="cd-m">–</b><span>minutes</span></div>
+      </div>
     </article>
-
-    <div class="stats">
-      <div class="stat reveal"><b data-count="529">0</b><span>million orbits tested, every type, 12 to 1 BCE</span></div>
-      <div class="stat reveal"><b data-count="619">0</b><span>thousand words of Greek astronomy searched</span></div>
-      <div class="stat reveal"><b>0</b><span>natural objects that guide and then stop</span></div>
-    </div>
 
     <div class="cards">
       <article class="card reveal">
@@ -361,7 +336,6 @@
     </div>
     <ul class="list pubfull reveal" id="publist">
           <li data-cat="sky"><span class="y">2027</span><span>“Venus at Noon: The Birth-Star of Charles II, and How It Became a Comet,” <i>Journal for the History of Astronomy</i> (forthcoming).</span></li>
-          <li data-cat="sky"><span class="y">2026</span><span>“Matthew’s Star of Bethlehem Is Inconsistent with Natural Objects: Evidence from Orbital Mechanics and Corpus Linguistics,” <i>npj Heritage Science</i>. <a href="https://doi.org/10.1038/s40494-026-03127-w">Open access</a></span></li>
           <li data-cat="sky"><span class="y">2026</span><span>“De stella splendida et matutina: The Star of Bethlehem and the Dawn’s Early Light,” preprint. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6778638">SSRN</a></span></li>
           <li data-cat="sky"><span class="y">2016</span><span>“The Bethlehem Star,” in <i>Christianity in the Light of Science: Critically Examining the World’s Largest Religion</i>, ed. J. W. Loftus (Prometheus).</span></li>
           <li data-cat="sky"><span class="y">2015</span><span>“A Critical Look at the History of Interpreting the Star of Bethlehem in Scientific Literature and Biblical Studies,” in <i>The Star of Bethlehem and the Magi</i>, ed. P. Barthel and G. van Kooten (Brill), 43–84. <a href="https://doi.org/10.1163/9789004308473_004">Link</a></span></li>
@@ -516,6 +490,15 @@
   document.getElementById('menuBtn').addEventListener('click',function(){nav.classList.toggle('open')});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A') nav.classList.remove('open')});
 
+
+
+  /* ---- countdown to 17 Dec 2026 11:00 ET (16:00 UTC) ---- */
+  var T=Date.UTC(2026,11,17,16,0,0);
+  function tick(){var ms=Math.max(0,T-Date.now());
+    document.getElementById('cd-d').textContent=Math.floor(ms/864e5);
+    document.getElementById('cd-h').textContent=Math.floor(ms/36e5)%24;
+    document.getElementById('cd-m').textContent=Math.floor(ms/6e4)%60;}
+  tick(); setInterval(tick,30000);
 
   /* ---- publication filter ---- */
   var chips=document.getElementById('chips');
